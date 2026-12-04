@@ -198,7 +198,7 @@ jobs:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@b350ea4ed5e251394bb7c67b4ba994ec6788a0fa # v1.5.120
+        uses: jkroepke/setup-vals@7f77255d79a512ebacbae95a4d9925b8b5ecaaa8 # v1.5.121
         with:
           version: v${{ env.VERSION_VALS }}
 
@@ -318,7 +318,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Ruby 3.0
-        uses: ruby/setup-ruby@be3c7df29b3349ec6bcfc6b4792f1cf9f5237d18 # v1.343.0
+        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
         with:
           ruby-version: "4.0.10"
 
@@ -333,7 +333,7 @@ jobs:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@b350ea4ed5e251394bb7c67b4ba994ec6788a0fa # v1.5.120
+        uses: jkroepke/setup-vals@7f77255d79a512ebacbae95a4d9925b8b5ecaaa8 # v1.5.121
         with:
           version: v${{ env.VERSION_VALS }}
 
@@ -426,7 +426,7 @@ jobs:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@b350ea4ed5e251394bb7c67b4ba994ec6788a0fa # v1.5.120
+        uses: jkroepke/setup-vals@7f77255d79a512ebacbae95a4d9925b8b5ecaaa8 # v1.5.121
         with:
           version: v${{ env.VERSION_VALS }}
 
