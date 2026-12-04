@@ -193,12 +193,12 @@ jobs:
           version: v${{ matrix.helm-version != '' && matrix.helm-version || env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@014efaa3b383da4a144ede76924c7ec24d849f2c # v1.5.88
+        uses: jkroepke/setup-sops@de3228de03bbc7453af1f0ba49da7ba320bb4836 # v1.5.89
         with:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@7f77255d79a512ebacbae95a4d9925b8b5ecaaa8 # v1.5.121
+        uses: jkroepke/setup-vals@2176a07bb310fdb661d52ecd4b5404c5c999eb28 # v1.5.122
         with:
           version: v${{ env.VERSION_VALS }}
 
@@ -328,12 +328,12 @@ jobs:
           version: v${{ env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@014efaa3b383da4a144ede76924c7ec24d849f2c # v1.5.88
+        uses: jkroepke/setup-sops@de3228de03bbc7453af1f0ba49da7ba320bb4836 # v1.5.89
         with:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@7f77255d79a512ebacbae95a4d9925b8b5ecaaa8 # v1.5.121
+        uses: jkroepke/setup-vals@2176a07bb310fdb661d52ecd4b5404c5c999eb28 # v1.5.122
         with:
           version: v${{ env.VERSION_VALS }}
 
@@ -421,12 +421,12 @@ jobs:
           version: v${{ env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@014efaa3b383da4a144ede76924c7ec24d849f2c # v1.5.88
+        uses: jkroepke/setup-sops@de3228de03bbc7453af1f0ba49da7ba320bb4836 # v1.5.89
         with:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@7f77255d79a512ebacbae95a4d9925b8b5ecaaa8 # v1.5.121
+        uses: jkroepke/setup-vals@2176a07bb310fdb661d52ecd4b5404c5c999eb28 # v1.5.122
         with:
           version: v${{ env.VERSION_VALS }}
 
