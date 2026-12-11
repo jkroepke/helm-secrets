@@ -8,7 +8,7 @@ env:
   # renovate: github-releases=getsops/sops
   VERSION_SOPS: 3.13.3
   # renovate: github-releases=helmfile/vals
-  VERSION_VALS: 0.51.1
+  VERSION_VALS: 0.52.0
   SOPS_DISABLE_VERSION_CHECK: "true"
 
 on:
@@ -193,7 +193,7 @@ jobs:
           version: v${{ matrix.helm-version != '' && matrix.helm-version || env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@de3228de03bbc7453af1f0ba49da7ba320bb4836 # v1.5.89
+        uses: jkroepke/setup-sops@26a5fa5d027f2426253c66a918e5b7b40e6f9030 # v1.5.90
         with:
           version: ${{ env.VERSION_SOPS }}
 
@@ -318,7 +318,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Ruby 3.0
-        uses: ruby/setup-ruby@145243922b4465b78e04dd66294782c7de45901f # v1.345.0
+        uses: ruby/setup-ruby@dded702b094698505298fa97dd589e6cd7f0db38 # v1.347.0
         with:
           ruby-version: "4.0.10"
 
@@ -328,7 +328,7 @@ jobs:
           version: v${{ env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@de3228de03bbc7453af1f0ba49da7ba320bb4836 # v1.5.89
+        uses: jkroepke/setup-sops@26a5fa5d027f2426253c66a918e5b7b40e6f9030 # v1.5.90
         with:
           version: ${{ env.VERSION_SOPS }}
 
@@ -421,7 +421,7 @@ jobs:
           version: v${{ env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@de3228de03bbc7453af1f0ba49da7ba320bb4836 # v1.5.89
+        uses: jkroepke/setup-sops@26a5fa5d027f2426253c66a918e5b7b40e6f9030 # v1.5.90
         with:
           version: ${{ env.VERSION_SOPS }}
 
