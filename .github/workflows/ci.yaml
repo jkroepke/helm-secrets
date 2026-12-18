@@ -4,11 +4,11 @@ name: CI
 env:
   WSLENV: "HELM_SECRETS_BACKEND:BATS_REPORT_FILENAME:BATS_TEST_NAME_PREFIX"
   # renovate: github-releases=helm/helm
-  VERSION_HELM: 4.3.2
+  VERSION_HELM: 4.3.3
   # renovate: github-releases=getsops/sops
   VERSION_SOPS: 3.13.3
   # renovate: github-releases=helmfile/vals
-  VERSION_VALS: 0.52.0
+  VERSION_VALS: 0.53.0
   SOPS_DISABLE_VERSION_CHECK: "true"
 
 on:
@@ -198,7 +198,7 @@ jobs:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@2176a07bb310fdb661d52ecd4b5404c5c999eb28 # v1.5.122
+        uses: jkroepke/setup-vals@3581bff839879263afd9d86e3b03745c3235f419 # v1.5.123
         with:
           version: v${{ env.VERSION_VALS }}
 
@@ -318,7 +318,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup Ruby 3.0
-        uses: ruby/setup-ruby@7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1.348.0
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
           ruby-version: "4.0.10"
 
@@ -333,7 +333,7 @@ jobs:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@2176a07bb310fdb661d52ecd4b5404c5c999eb28 # v1.5.122
+        uses: jkroepke/setup-vals@3581bff839879263afd9d86e3b03745c3235f419 # v1.5.123
         with:
           version: v${{ env.VERSION_VALS }}
 
@@ -426,7 +426,7 @@ jobs:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@2176a07bb310fdb661d52ecd4b5404c5c999eb28 # v1.5.122
+        uses: jkroepke/setup-vals@3581bff839879263afd9d86e3b03745c3235f419 # v1.5.123
         with:
           version: v${{ env.VERSION_VALS }}
 
