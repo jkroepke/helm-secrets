@@ -193,7 +193,7 @@ jobs:
           version: v${{ matrix.helm-version != '' && matrix.helm-version || env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@26a5fa5d027f2426253c66a918e5b7b40e6f9030 # v1.5.90
+        uses: jkroepke/setup-sops@5cdf1e0f89d8b8330caee1d49e4a09f4f5f53c28 # v1.5.91
         with:
           version: ${{ env.VERSION_SOPS }}
 
@@ -328,7 +328,7 @@ jobs:
           version: v${{ env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@26a5fa5d027f2426253c66a918e5b7b40e6f9030 # v1.5.90
+        uses: jkroepke/setup-sops@5cdf1e0f89d8b8330caee1d49e4a09f4f5f53c28 # v1.5.91
         with:
           version: ${{ env.VERSION_SOPS }}
 
@@ -421,7 +421,7 @@ jobs:
           version: v${{ env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@26a5fa5d027f2426253c66a918e5b7b40e6f9030 # v1.5.90
+        uses: jkroepke/setup-sops@5cdf1e0f89d8b8330caee1d49e4a09f4f5f53c28 # v1.5.91
         with:
           version: ${{ env.VERSION_SOPS }}
 
