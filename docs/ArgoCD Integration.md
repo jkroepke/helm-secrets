@@ -281,7 +281,7 @@ repoServer:
       command: [sh, -euc]
       env:
         - name: HELM_SECRETS_VERSION
-          value: "4.7.11"
+          value: "4.7.12"
         - name: KUBECTL_VERSION
           value: "1.37.4"
         - name: VALS_VERSION
