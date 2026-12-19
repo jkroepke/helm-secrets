@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixes
+- The plugin tarballs (`secrets`, `secrets-getter`, `secrets-post-renderer`) no longer contain a truncated copy of themselves. ([#957](https://github.com/jkroepke/helm-secrets/issues/957))
+
 ## [4.7.11] - 2026-11-12
 
 ### Security

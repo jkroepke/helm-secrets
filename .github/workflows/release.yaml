@@ -64,7 +64,8 @@ jobs:
         run: |
           rm -rf scripts
           cp -a ../../scripts .
-          helm plugin package . --sign --passphrase-file - --key "mail@jkroepke.de" --keyring ~/.gnupg/secring.gpg <<< "$GPG_PASSPHRASE"
+          # Write the tarball outside the plugin directory, otherwise helm packages the half-written tarball into itself.
+          helm plugin package . --destination ../../dist/helm-secrets-cli --sign --passphrase-file - --key "mail@jkroepke.de" --keyring ~/.gnupg/secring.gpg <<< "$GPG_PASSPHRASE"
         working-directory: plugins/helm-secrets-cli
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
@@ -73,7 +74,8 @@ jobs:
         run: |
           rm -rf scripts
           cp -a ../../scripts .
-          helm plugin package . --sign --passphrase-file - --key "mail@jkroepke.de" --keyring ~/.gnupg/secring.gpg <<< "$GPG_PASSPHRASE"
+          # Write the tarball outside the plugin directory, otherwise helm packages the half-written tarball into itself.
+          helm plugin package . --destination ../../dist/helm-secrets-getter --sign --passphrase-file - --key "mail@jkroepke.de" --keyring ~/.gnupg/secring.gpg <<< "$GPG_PASSPHRASE"
         working-directory: plugins/helm-secrets-getter
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
@@ -82,7 +84,8 @@ jobs:
         run: |
           rm -rf scripts
           cp -a ../../scripts .
-          helm plugin package . --sign --passphrase-file - --key "mail@jkroepke.de" --keyring ~/.gnupg/secring.gpg <<< "$GPG_PASSPHRASE"
+          # Write the tarball outside the plugin directory, otherwise helm packages the half-written tarball into itself.
+          helm plugin package . --destination ../../dist/helm-secrets-post-renderer --sign --passphrase-file - --key "mail@jkroepke.de" --keyring ~/.gnupg/secring.gpg <<< "$GPG_PASSPHRASE"
         working-directory: plugins/helm-secrets-post-renderer
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
@@ -96,12 +99,12 @@ jobs:
           * https://github.com/jkroepke/helm-secrets/blob/${{ github.ref_name }}/CHANGELOG.md" \
             ${{ contains(github.ref_name, 'rc') && '--prerelease' || '--latest' }} \
           helm-secrets.tar.gz \
-          plugins/helm-secrets-cli/secrets-*.tgz \
-          plugins/helm-secrets-cli/secrets-*.tgz.prov \
-          plugins/helm-secrets-getter/secrets-getter-*.tgz \
-          plugins/helm-secrets-getter/secrets-getter-*.tgz.prov \
-          plugins/helm-secrets-post-renderer/secrets-post-renderer-*.tgz \
-          plugins/helm-secrets-post-renderer/secrets-post-renderer-*.tgz.prov
+          dist/helm-secrets-cli/secrets-*.tgz \
+          dist/helm-secrets-cli/secrets-*.tgz.prov \
+          dist/helm-secrets-getter/secrets-getter-*.tgz \
+          dist/helm-secrets-getter/secrets-getter-*.tgz.prov \
+          dist/helm-secrets-post-renderer/secrets-post-renderer-*.tgz \
+          dist/helm-secrets-post-renderer/secrets-post-renderer-*.tgz.prov
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -110,7 +113,7 @@ jobs:
           oras push ghcr.io/${{ github.repository }}/secrets:${TAG#v} \
               --artifact-type application/vnd.helm.plugin.v1+json \
               secrets-*.tgz secrets-*.tgz.prov
-        working-directory: plugins/helm-secrets-cli/
+        working-directory: dist/helm-secrets-cli/
         env:
           TAG: ${{ github.ref_name }}
 
@@ -119,7 +122,7 @@ jobs:
           oras push ghcr.io/${{ github.repository }}/secrets-getter:${TAG#v} \
               --artifact-type application/vnd.helm.plugin.v1+json \
               secrets-getter-*.tgz secrets-getter-*.tgz.prov
-        working-directory: plugins/helm-secrets-getter/
+        working-directory: dist/helm-secrets-getter/
         env:
           TAG: ${{ github.ref_name }}
 
@@ -128,7 +131,7 @@ jobs:
           oras push ghcr.io/${{ github.repository }}/secrets-post-renderer:${TAG#v} \
               --artifact-type application/vnd.helm.plugin.v1+json \
               secrets-post-renderer-*.tgz secrets-post-renderer-*.tgz.prov
-        working-directory: plugins/helm-secrets-post-renderer/
+        working-directory: dist/helm-secrets-post-renderer/
         env:
           TAG: ${{ github.ref_name }}
 
@@ -138,7 +141,7 @@ jobs:
           oras push ghcr.io/${{ github.repository }}/secrets:latest \
               --artifact-type application/vnd.helm.plugin.v1+json \
               secrets-*.tgz secrets-*.tgz.prov
-        working-directory: plugins/helm-secrets-cli/
+        working-directory: dist/helm-secrets-cli/
 
       - name: Push secrets-getter to OCI registry latest
         if: "!contains(github.ref_name, 'rc')"
@@ -146,7 +149,7 @@ jobs:
           oras push ghcr.io/${{ github.repository }}/secrets-getter:latest \
               --artifact-type application/vnd.helm.plugin.v1+json \
               secrets-getter-*.tgz secrets-getter-*.tgz.prov
-        working-directory: plugins/helm-secrets-getter/
+        working-directory: dist/helm-secrets-getter/
 
       - name: Push secrets-post-renderer to OCI registry latest
         if: "!contains(github.ref_name, 'rc')"
@@ -154,7 +157,7 @@ jobs:
           oras push ghcr.io/${{ github.repository }}/secrets-post-renderer:latest \
               --artifact-type application/vnd.helm.plugin.v1+json \
               secrets-post-renderer-*.tgz secrets-post-renderer-*.tgz.prov
-        working-directory: plugins/helm-secrets-post-renderer/
+        working-directory: dist/helm-secrets-post-renderer/
 
   docs:
     name: Set latest version
