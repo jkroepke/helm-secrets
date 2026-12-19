@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.7.12] - 2026-12-19
+
+### Fixes
+- The plugin tarballs (`secrets`, `secrets-getter`, `secrets-post-renderer`) no longer contain a truncated copy of themselves. ([#957](https://github.com/jkroepke/helm-secrets/issues/957))
+
 ## [4.7.11] - 2026-11-12
 
 ### Security
@@ -445,7 +450,8 @@ Started a fork of https://github.com/zendesk/helm-secrets
 - Verbose output is now on stderr
 - Support all helm sub commands and plugins
 
-[Unreleased]: https://github.com/jkroepke/helm-secrets/compare/v4.7.11...HEAD
+[Unreleased]: https://github.com/jkroepke/helm-secrets/compare/v4.7.12...HEAD
+[4.7.12]: https://github.com/jkroepke/helm-secrets/compare/v4.7.11...v4.7.12
 [4.7.11]: https://github.com/jkroepke/helm-secrets/compare/v4.7.10...v4.7.11
 [4.7.10]: https://github.com/jkroepke/helm-secrets/compare/v4.7.9...v4.7.10
 [4.7.9]: https://github.com/jkroepke/helm-secrets/compare/v4.7.8...v4.7.9
