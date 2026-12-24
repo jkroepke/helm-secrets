@@ -25,7 +25,7 @@ jobs:
           version: v4.3.3
 
       - name: Set up ORAS
-        uses: oras-project/setup-oras@ac735097e22fe643015b0d19645f7c9a69942128 # v2.0.4
+        uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965 # v2.0.5
 
       - name: Log in to Container Registry
         uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
@@ -185,7 +185,7 @@ jobs:
         sed -i "s!/:[.].+[.].+[.]/!/${GITHUB_REF_NAME/v}!g" docs/Installation.md
 
     - name: Create Pull Request
-      uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
+      uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
       with:
         commit-message: "[docs] Set version to ${{ github.ref_name }}"
         title: "[docs] Set version to ${{ github.ref_name }}"
