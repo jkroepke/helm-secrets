@@ -3,5 +3,5 @@ name: setup
 version: 1.0.0
 dependencies:
   - name: argo-cd
-    version: 10.20.9
+    version: 10.20.12
     repository: https://argoproj.github.io/argo-helm
