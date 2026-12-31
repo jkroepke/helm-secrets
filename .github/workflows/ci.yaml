@@ -472,15 +472,28 @@ jobs:
           report_paths: '**/TEST-*.xml'
           detailed_summary: true
 
+  # Runs every time and fails unless each job it needs succeeded or was skipped.
+  # A conditional fail job was skipped when a job never got a runner, and a
+  # skipped required check counts as passed. Skipped jobs are fine here, since
+  # the test jobs are skipped on purpose when no relevant files changed.
   fail:
-    if: "${{ cancelled() || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'failure') }}"
+    if: always()
     needs:
+      - "detect-changes"
       - "lint"
-      - "report"
+      - "unit-tests"
       - "coverage"
+      - "integration-tests"
+      - "report"
     runs-on: "ubuntu-26.04"
     steps:
       - name: "verify checks passed"
+        env:
+          NEEDS: ${{ toJSON(needs) }}
         run: |
-          echo "Some checks have failed!"
-          exit 1
+          failed="$(jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key): \(.value.result)"' <<< "${NEEDS}")"
+          if [ -n "${failed}" ]; then
+            echo "Some checks have failed!"
+            echo "${failed}"
+            exit 1
+          fi
