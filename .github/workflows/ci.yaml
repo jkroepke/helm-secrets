@@ -8,7 +8,7 @@ env:
   # renovate: github-releases=getsops/sops
   VERSION_SOPS: 3.13.3
   # renovate: github-releases=helmfile/vals
-  VERSION_VALS: 0.53.0
+  VERSION_VALS: 0.54.0
   SOPS_DISABLE_VERSION_CHECK: "true"
 
 on:
@@ -193,12 +193,12 @@ jobs:
           version: v${{ matrix.helm-version != '' && matrix.helm-version || env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@25311d38a09c5b03d55ef4b1fc175bce9d15e395 # v1.5.95
+        uses: jkroepke/setup-sops@ddd986a2b9bd18f25587326a4144cb50b0994811 # v1.5.98
         with:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@e02e9bfa83006fe12b36b547f0d13d66c8b04de3 # v1.5.126
+        uses: jkroepke/setup-vals@d45b2082f9b5f0f9a2f7c62ffb2ce326bc5ef284 # v1.5.128
         with:
           version: v${{ env.VERSION_VALS }}
 
@@ -320,7 +320,7 @@ jobs:
       - name: Setup Ruby 3.0
         uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
         with:
-          ruby-version: "4.0.10"
+          ruby-version: "4.1.0"
 
       - name: Setup Helm
         uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
@@ -328,12 +328,12 @@ jobs:
           version: v${{ env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@25311d38a09c5b03d55ef4b1fc175bce9d15e395 # v1.5.95
+        uses: jkroepke/setup-sops@ddd986a2b9bd18f25587326a4144cb50b0994811 # v1.5.98
         with:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@e02e9bfa83006fe12b36b547f0d13d66c8b04de3 # v1.5.126
+        uses: jkroepke/setup-vals@d45b2082f9b5f0f9a2f7c62ffb2ce326bc5ef284 # v1.5.128
         with:
           version: v${{ env.VERSION_VALS }}
 
@@ -372,7 +372,7 @@ jobs:
           HELM_SECRETS_BACKEND: vals
           BASHCOV_COMMAND_NAME: helm-secrets:vals
 
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: ./coverage/coverage.xml
           fail_ci_if_error: true
@@ -388,7 +388,7 @@ jobs:
         env:
           BASHCOV_COMMAND_NAME: helm-secrets:it
 
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: ./coverage/coverage.xml
           fail_ci_if_error: true
@@ -421,12 +421,12 @@ jobs:
           version: v${{ env.VERSION_HELM }}
 
       - name: Setup Sops
-        uses: jkroepke/setup-sops@25311d38a09c5b03d55ef4b1fc175bce9d15e395 # v1.5.95
+        uses: jkroepke/setup-sops@ddd986a2b9bd18f25587326a4144cb50b0994811 # v1.5.98
         with:
           version: ${{ env.VERSION_SOPS }}
 
       - name: Setup vals
-        uses: jkroepke/setup-vals@e02e9bfa83006fe12b36b547f0d13d66c8b04de3 # v1.5.126
+        uses: jkroepke/setup-vals@d45b2082f9b5f0f9a2f7c62ffb2ce326bc5ef284 # v1.5.128
         with:
           version: v${{ env.VERSION_VALS }}
 
